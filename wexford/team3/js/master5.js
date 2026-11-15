@@ -7,8 +7,8 @@ const numberOfLetters = 5;
 let currentTry = 1;
 var currentGameFive;
 
-if( localStorage.getItem("currentGameFive") != null ){
-     currentGameFive = (localStorage.getItem("currentGameFive")) % 3;
+if( localStorage.getItem("wexfordCurrentGameFive") != null ){
+     currentGameFive = (localStorage.getItem("wexfordCurrentGameFive")) % 3;
 }
 else {
      currentGameFive=0;
@@ -147,7 +147,7 @@ function handleGuesses() {
             },
         }).then((result) => {
             if (result.isConfirmed) {
-               localStorage.setItem("currentGameFive", currentGameFive+1); 
+               localStorage.setItem("wexfordCurrentGameFive", currentGameFive+1); 
                window.location.reload();}
         });
 
@@ -203,7 +203,7 @@ function handleGuesses() {
                 },
             }).then((result) => {
             if (result.isConfirmed) {
-               localStorage.setItem("currentGameFive", currentGameFive+1); 
+               localStorage.setItem("wexfordCurrentGameFive", currentGameFive+1); 
                window.location.reload();}
             });
         }

@@ -1,13 +1,13 @@
 ---
 id: 95
-title: Steve Barnes is 50
+title: Wexford Buddhafield Treasure!
 date: 2014-03-11T20:44:38+00:00
 author: nickgill
 layout: page
 ---
 
 <p align="center">
-<img src="wexford/wx1.jpg" width="50%" alt="legend" />
+<img src="wexford/wx0.jpg" width="50%" alt="legend" />
 </p>
 
 
