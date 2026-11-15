@@ -30,6 +30,7 @@ plugins:
 exclude:
   - Gemfile
   - Gemfile.lock
+  - wexford/NOTES.md
 
 # Sam config
 excerpt_separator: <!--more-->
