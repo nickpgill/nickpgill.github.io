@@ -3,7 +3,7 @@ import { WORDS } from "./words.js";
 
 // Setting game options
 const numberOfTries = 7;
-const numberOfLetters = 5;
+let numberOfLetters; // set from the length of the word being guessed
 let currentTry = 1;
 var currentGame;
 
@@ -15,10 +15,11 @@ else {
 }
 
 let wordToGuess = WORDS[currentGame].toLowerCase();
+numberOfLetters = wordToGuess.length;
 
 
 // Setting game name
-const gameName = "Barnacle";
+const gameName = "Buddhle";
 document.title = gameName;
 document.getElementById("metaTitle").setAttribute("content", `${gameName} Game`);
 document.getElementById("metaDescription").setAttribute("content", `${gameName} Game`);

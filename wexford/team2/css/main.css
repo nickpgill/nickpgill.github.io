@@ -254,3 +254,13 @@ div:where(.swal2-container) div:where(.swal2-actions) {
         }
     }
 }
+/* Narrow phones: shrink letter boxes so 6-letter words fit */
+@media (max-width: 400px) {
+    main .game-area .inputs > div {
+        gap: 6px;
+    }
+    main .game-area .inputs > div input {
+        width: 42px;
+        height: 42px;
+    }
+}
