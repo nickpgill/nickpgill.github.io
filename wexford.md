@@ -5,6 +5,7 @@ date: 2014-03-11T20:44:38+00:00
 author: nickgill
 layout: page
 ---
+<link rel="prefetch" href="/wexford/wx1.jpg" as="image" />
 
 <p align="center">
 <img src="wexford/wx0.jpg" width="50%" alt="legend" />

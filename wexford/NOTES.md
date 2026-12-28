@@ -55,6 +55,9 @@ Limerick kept as a warm-up (same wording for all teams); team 3's old "last team
 - Colours follow the Wordle rule for repeated letters: greens first, then a letter is orange only while the answer still has unused copies of it (e.g. answer PARTS, guess SPITS: only the last S is green, the first S is grey). Same code in all 15 `master*.js`
 - Game supports any word length (number of boxes taken from the word); narrow-phone CSS (≤440px: 40px boxes) so 7 letters (REGARDS) fit
 - Committed 2026-12-28 ("Wexford hunt: Arc Cinema, Robert Brennan Memorial and library rounds"): Arc Cinema, Robert Brennan Memorial and library rounds, front page, titles. Push from own terminal.
+- Speed (2026-12-28): photos resized to max 1200px (5.0 MB → 2.8 MB; wx13 was 1.8 MB); every page prefetches the next page's photo; game pages load a 3 KB `css/anim.css` instead of the 71 KB `animate.min.css` (still in the folder, unused), and the Google font no longer blocks the page
+- Answer boxes: Enter now submits; typing is visible; capitals, spaces and punctuation are ignored; number answers open the number keypad; "Stuck? Message the WhatsApp group!" under each box
+- Game rounds: "Game X of N" and "Your words so far" above the board; after the last game the button is "On to the next page" (with the join-the-last-two reminder in the 4-word round); revisiting a finished round offers "On to the next page" or "Play this round again". All 5 `master*.js` are generated from `master.js` (only the words file and storage key differ), so edit `master.js` and regenerate. Tested in headless Chrome, and 7-letter rows fit at 320px
 
 ## Still to do
 

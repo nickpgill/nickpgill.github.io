@@ -5,14 +5,14 @@ import { WORDS } from "./words.js";
 const numberOfTries = 7;
 let numberOfLetters; // set from the length of the word being guessed
 let currentTry = 1;
-var currentGame;
-
-if( localStorage.getItem("wexfordCurrentGame") != null ){
-     currentGame = (localStorage.getItem("wexfordCurrentGame")) % 3;
-}
-else {
-     currentGame=0;
-}
+// Which game of this round we're on, remembered between visits.
+// A stored value past the last game means the round is finished.
+const storageKey = "wexfordCurrentGame";
+const lastGame = WORDS.length - 1;
+let storedGame = parseInt(localStorage.getItem(storageKey), 10);
+if (isNaN(storedGame) || storedGame < 0) storedGame = 0;
+const roundFinished = storedGame > lastGame;
+var currentGame = roundFinished ? lastGame : storedGame;
 
 let wordToGuess = WORDS[currentGame].toLowerCase();
 numberOfLetters = wordToGuess.length;
@@ -27,6 +27,84 @@ document.querySelector("header h1").innerHTML = gameName;
 document.querySelector("footer .name").innerHTML = gameName;
 document.querySelector("footer .year").innerHTML = new Date().getFullYear();
 const checkButton = document.querySelector(".check");
+
+// The "go here" link in the footer is the page that follows this round
+const nextPage = document.querySelector("footer a").getAttribute("href");
+const upper = (words) => words.map((w) => w.toUpperCase()).join(", ");
+
+// Show which game this is and the words found so far
+const progress = document.createElement("div");
+progress.className = "round-progress";
+progress.innerHTML = roundFinished
+    ? `<p>Round finished! Your words: <b>${upper(WORDS)}</b></p>`
+    : `<p>Game ${currentGame + 1} of ${WORDS.length}</p>` +
+      (currentGame > 0 ? `<p>Your words so far: <b>${upper(WORDS.slice(0, currentGame))}</b></p>` : "");
+document.querySelector(".game-area").prepend(progress);
+
+const popupAnimations = {
+    showClass: { popup: "animate__animated animate__fadeInUp animate__faster" },
+    hideClass: { popup: "animate__animated animate__fadeOutDown animate__faster" },
+};
+
+function roundDoneHtml() {
+    let html = `<p>That's all ${WORDS.length} words! Your words were <span>${upper(WORDS)}</span></p>`;
+    if (WORDS.length > 3) html += `<p>Remember to join the last two words together into one!</p>`;
+    return html;
+}
+
+function goToNextPage() {
+    localStorage.setItem(storageKey, lastGame + 1);
+    window.location = nextPage;
+}
+
+function endGamePopup(won) {
+    const wordHtml = won
+        ? `<p>You got it, the word was <span>${wordToGuess}</span></p>`
+        : `<p>The answer was <span>${wordToGuess}</span></p>`;
+    const isLast = currentGame >= lastGame;
+    Swal.fire({
+        title: won ? "Congratulations !!" : "Whoops :(",
+        html: wordHtml + (isLast ? roundDoneHtml() : ""),
+        footer: `<a href="https://wordfind.org/dictionary/${wordToGuess}" target="_blank">What does this word mean?</a>`,
+        showCancelButton: true,
+        cancelButtonColor: "#b00020",
+        confirmButtonColor: "#18ba89",
+        confirmButtonText: isLast ? "On to the next page" : "Next game",
+        customClass: { title: won ? "good" : "bad" },
+        ...popupAnimations,
+    }).then((result) => {
+        if (!result.isConfirmed) return;
+        if (isLast) {
+            goToNextPage();
+        } else {
+            localStorage.setItem(storageKey, currentGame + 1);
+            window.location.reload();
+        }
+    });
+}
+
+// Coming back to a finished round: offer the next page or a replay
+if (roundFinished) {
+    window.addEventListener("load", () => {
+        Swal.fire({
+            title: "Round finished!",
+            html: roundDoneHtml(),
+            showDenyButton: true,
+            confirmButtonColor: "#18ba89",
+            denyButtonColor: "#607d8b",
+            confirmButtonText: "On to the next page",
+            denyButtonText: "Play this round again",
+            ...popupAnimations,
+        }).then((result) => {
+            if (result.isConfirmed) {
+                goToNextPage();
+            } else if (result.isDenied) {
+                localStorage.setItem(storageKey, 0);
+                window.location.reload();
+            }
+        });
+    });
+}
 
 function generateInput() {
     const inputsContainer = document.querySelector(".inputs");
@@ -135,36 +213,7 @@ function handleGuesses() {
 
     // Check If User Win Or Lose
     if (successGuess) {
-        Swal.fire({
-            title: "Congratulations !!",
-            html: `<p>You got it, the word was <span>${wordToGuess}</span></p>`,
-            footer: `<a href="https://wordfind.org/dictionary/${wordToGuess}" target="_blank">What does this word mean?</a>`,
-            showCancelButton: true,
-            cancelButtonColor: "#b00020",
-            confirmButtonColor: "#18ba89",
-            confirmButtonText: "New Game",
-            customClass: {
-                title: "good",
-            },
-            showClass: {
-                popup: `
-                    animate__animated
-                    animate__fadeInUp
-                    animate__faster
-                `,
-            },
-            hideClass: {
-                popup: `
-                    animate__animated
-                    animate__fadeOutDown
-                    animate__faster
-                `,
-            },
-        }).then((result) => {
-            if (result.isConfirmed) {
-               localStorage.setItem("wexfordCurrentGame", currentGame+1); 
-               window.location.reload();}
-        });
+        endGamePopup(true);
 
         // Add Disabled Class On All Try Divs
         let allTries = document.querySelectorAll(".inputs > div");
@@ -191,36 +240,7 @@ function handleGuesses() {
         } else {
             checkButton.disabled = true;
 
-            Swal.fire({
-                title: "Whoops :(",
-                html: `<p>The answer was <span>${wordToGuess}</span></p>`,
-                footer: `<a href="https://wordfind.org/dictionary/${wordToGuess}" target="_blank">What does this word mean?</a>`,
-                showCancelButton: true,
-                cancelButtonColor: "#b00020",
-                confirmButtonColor: "#18ba89",
-                confirmButtonText: "New Game",
-                customClass: {
-                    title: "bad",
-                },
-                showClass: {
-                    popup: `
-                        animate__animated
-                        animate__fadeInUp
-                        animate__faster
-                    `,
-                },
-                hideClass: {
-                    popup: `
-                        animate__animated
-                        animate__fadeOutDown
-                        animate__faster
-                    `,
-                },
-            }).then((result) => {
-            if (result.isConfirmed) {
-               localStorage.setItem("wexfordCurrentGame", currentGame+1); 
-               window.location.reload();}
-            });
+            endGamePopup(false);
         }
     }
 }

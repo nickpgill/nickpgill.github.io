@@ -266,3 +266,10 @@ div:where(.swal2-container) div:where(.swal2-actions) {
         padding-top: 6px;
     }
 }
+/* "Game 2 of 3" and the words found so far, above the letter boxes */
+.round-progress {
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
