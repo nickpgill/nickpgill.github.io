@@ -35,7 +35,7 @@ Locations 4 and 5 are shared by all teams.
 
 | Set | Words | Location | Task page (team1/team2/team3) | Status |
 |---|---|---|---|---|
-| 1 (`words.js`) | parts.mouths.velvet | **The Arc Cinema, Wexford** | p4 / p8 / p12 | Done. Task: three "third in a series" films showing Fri 1 June: picture-book date 1981 + 1965 hardcover pages 412 + Finnish studio's prior games 51 = answer **2444** |
+| 1 (`words.js`) | parts.mouths.velvet | **The Arc Cinema, Wexford** | p4 / p8 / p12 | Done. Task: three "third in a series" films showing Fri 1 January: picture-book date 1981 + 1965 hardcover pages 412 + Finnish studio's prior games 51 = answer **2444** |
 | 2 (`words2.js`) | aware.dumbly.goodly | **Robert Brennan Memorial** | p8 / p12 / p4 | Done. Joke warm-up kept. Task: copy of the 1916 Proclamation on the floor; numbers 42 5 8 34 37 37 14 1 8 1 3 31 1 are letter positions in "In the name of God and of the dead generations from which she" (spaces ignored). Answer **WEMISSDIMITRI** |
 | 3 (`words3.js`) | lines.bonus.caves | London (find a human) | p12 / p4 / p8 | Not started. Answer IAMAMAN |
 | 4 (`words4.js`) | voter.ships.scoreboard | **Wexford County Library** | p16 (all) | Game done: **4 games** (VOTER, SHIPS, SCORE, BOARD); p13/p14/p15 tell teams to join the last two into SCOREBOARD. `master4.js` now cycles `% WORDS.length`. Task done: find a human you know in the library, who gives the instructions. Answer **BEHERENOW** |
