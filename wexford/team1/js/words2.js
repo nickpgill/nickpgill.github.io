@@ -1,3 +1,3 @@
 export const WORDS = [
-  'tulip', 'hours', 'model'
+  'aware', 'dumbly', 'goodly'
 ];

@@ -8,7 +8,7 @@ let currentTry = 1;
 var currentGameFour;
 
 if( localStorage.getItem("wexfordCurrentGameFour") != null ){
-     currentGameFour = (localStorage.getItem("wexfordCurrentGameFour")) % 3;
+     currentGameFour = (localStorage.getItem("wexfordCurrentGameFour")) % WORDS.length;
 }
 else {
      currentGameFour=0;

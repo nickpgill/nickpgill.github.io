@@ -1,3 +1,3 @@
 export const WORDS = [
-  'areas', 'swung', 'forms'
+  'voter', 'ships', 'score', 'board'
 ];
