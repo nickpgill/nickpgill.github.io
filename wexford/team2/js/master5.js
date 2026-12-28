@@ -65,15 +65,14 @@ function endGamePopup(won) {
     Swal.fire({
         title: won ? "Congratulations !!" : "Whoops :(",
         html: wordHtml + (isLast ? roundDoneHtml() : ""),
-        footer: `<a href="https://wordfind.org/dictionary/${wordToGuess}" target="_blank">What does this word mean?</a>`,
-        showCancelButton: true,
-        cancelButtonColor: "#b00020",
+        // Only way on is the main button: no Cancel, no tapping outside to close
+        allowOutsideClick: false,
+        allowEscapeKey: false,
         confirmButtonColor: "#18ba89",
         confirmButtonText: isLast ? "On to the next page" : "Next game",
         customClass: { title: won ? "good" : "bad" },
         ...popupAnimations,
     }).then((result) => {
-        if (!result.isConfirmed) return;
         if (isLast) {
             goToNextPage();
         } else {
@@ -90,6 +89,8 @@ if (roundFinished) {
             title: "Round finished!",
             html: roundDoneHtml(),
             showDenyButton: true,
+            allowOutsideClick: false,
+            allowEscapeKey: false,
             confirmButtonColor: "#18ba89",
             denyButtonColor: "#607d8b",
             confirmButtonText: "On to the next page",
