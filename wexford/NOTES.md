@@ -39,7 +39,7 @@ Locations 4 and 5 are shared by all teams.
 | 2 (`words2.js`) | aware.dumbly.goodly | **Robert Brennan Memorial** | p8 / p12 / p4 | Done. Joke warm-up kept. Task: copy of the 1916 Proclamation on the floor; numbers 42 5 8 34 37 37 14 1 8 1 3 31 1 are letter positions in "In the name of God and of the dead generations from which she" (spaces ignored). Answer **WEMISSDIMITRI** |
 | 3 (`words3.js`) | lines.bonus.caves | London (find a human) | p12 / p4 / p8 | Not started. Answer IAMAMAN |
 | 4 (`words4.js`) | voter.ships.scoreboard | **Wexford County Library** | p16 (all) | Game done: **4 games** (VOTER, SHIPS, SCORE, BOARD); p13/p14/p15 tell teams to join the last two into SCOREBOARD. `master4.js` now cycles `% WORDS.length`. Task done: find a human you know in the library, who gives the instructions. Answer **BEHERENOW** |
-| 5 (`words5.js`) | chips.match.brand | London (the Harrison, finish) | p20 (all) | Not started |
+| 5 (`words5.js`) | imply.trance.forced | **Whites of Wexford** (finish) | p20 (all) | Words done. p20 now says "a beverage in Whites". **p19 meeting time is a placeholder "X:00pm": fill in once sorted.** |
 
 Limerick kept as a warm-up (same wording for all teams); team 3's old "last team here, closes at 5pm" warning on p12 was dropped.
 
@@ -56,7 +56,7 @@ Limerick kept as a warm-up (same wording for all teams); team 3's old "last team
 1. ~~Arc Cinema task~~ (done)
 2. Choose locations 2–5, their what3words, and tasks/answers
 3. ~~Front-page team names/meeting points~~ (done: links now just read Team 1/2/3)
-4. Remaining London wording, e.g. "the Harrison" on p20, "Funland" on p19
+4. **Set the meet-up time on p19** (all teams): replace the placeholder "X:00pm".
 5. ~~Page titles off by one~~ (done: p7, p11, p15, p19 now match the page they lead to)
 6. Maybe swap some Wordle rounds for other puzzles (anagrams, riddles, ciphers, counting things for lat-long digits), and show a direct what3words/Google Maps link once solved to avoid typos
 7. Before the day: test each route on a phone; clear the browser's site data on test phones so the game counters start from zero

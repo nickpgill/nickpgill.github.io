@@ -1,3 +1,3 @@
 export const WORDS = [
-  'chips', 'match', 'brand'
+  'imply', 'trance', 'forced'
 ];
