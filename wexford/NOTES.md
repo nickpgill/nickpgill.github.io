@@ -37,9 +37,13 @@ Locations 4 and 5 are shared by all teams.
 |---|---|---|---|---|
 | 1 (`words.js`) | parts.mouths.velvet | **The Arc Cinema, Wexford** | p4 / p8 / p12 | Done. Task: three "third in a series" films showing Fri 1 January: picture-book date 1981 + 1965 hardcover pages 412 + Finnish studio's prior games 51 = answer **2444** |
 | 2 (`words2.js`) | aware.dumbly.goodly | **Robert Brennan Memorial** | p8 / p12 / p4 | Done. Joke warm-up kept. Task: copy of the 1916 Proclamation on the floor; numbers 42 5 8 34 37 37 14 1 8 1 3 31 1 are letter positions in "In the name of God and of the dead generations from which she" (spaces ignored). Answer **WEMISSDIMITRI** |
-| 3 (`words3.js`) | lines.bonus.caves | London (find a human) | p12 / p4 / p8 | Not started. Answer IAMAMAN |
+| 3 (`words3.js`) | huddle.regards.diving | **Irish Mariners Memorial** | p12 / p4 / p8 | Done. Three numbers multiplied: letters in the surname of the M.V. Cymric's captain 7 × Patricks lost on the S.S. Irish Pine 2 × strings on the nearby Fleadh Cheoil harp statue 12 = answer **168** |
 | 4 (`words4.js`) | voter.ships.scoreboard | **Wexford County Library** | p16 (all) | Game done: **4 games** (VOTER, SHIPS, SCORE, BOARD); p13/p14/p15 tell teams to join the last two into SCOREBOARD. `master4.js` now cycles `% WORDS.length`. Task done: find a human you know in the library, who gives the instructions. Answer **BEHERENOW** |
 | 5 (`words5.js`) | imply.trance.forced | **Whites of Wexford** (finish) | p20 (all) | Words done. p20 now says "a beverage in Whites". **p19 meeting time is a placeholder "X:00pm": fill in once sorted.** |
+
+Both location 1 (Arc) and location 3 (Mariners) are "get 3 numbers" tasks, so their intros depend on which one a team meets first:
+- Team 1 (Arc first): Arc has no "another"; Mariners says "This is another time... 3 numbers"
+- Teams 2 and 3 (Mariners first): Mariners says "This time you're going to need to get 3 numbers"; Arc says "This is another time... 3 numbers (but it's the last one!)"
 
 Limerick kept as a warm-up (same wording for all teams); team 3's old "last team here, closes at 5pm" warning on p12 was dropped.
 
@@ -48,7 +52,7 @@ Limerick kept as a warm-up (same wording for all teams); team 3's old "last team
 - Copied the hunt and swapped in the Buddhafield photos (one per page, no repeats)
 - Title "Wexford Buddhafield Treasure!"; game renamed Buddhle; Steve Barnes references replaced with Buddhafield ones
 - Game counters use their own browser keys (`wexfordCurrentGame…`), so they don't clash with the Steve Barnes hunt
-- Game supports any word length (number of boxes taken from the word); narrow-phone CSS so 6 letters fit
+- Game supports any word length (number of boxes taken from the word); narrow-phone CSS (≤440px: 40px boxes) so 7 letters (REGARDS) fit
 - Committed 2026-12-28 ("Wexford hunt: Arc Cinema, Robert Brennan Memorial and library rounds"): Arc Cinema, Robert Brennan Memorial and library rounds, front page, titles. Push from own terminal.
 
 ## Still to do
