@@ -52,6 +52,7 @@ Limerick kept as a warm-up (same wording for all teams); team 3's old "last team
 - Copied the hunt and swapped in the Buddhafield photos (one per page, no repeats)
 - Title "Wexford Buddhafield Treasure!"; game renamed Buddhle; Steve Barnes references replaced with Buddhafield ones
 - Game counters use their own browser keys (`wexfordCurrentGame…`), so they don't clash with the Steve Barnes hunt
+- Colours follow the Wordle rule for repeated letters: greens first, then a letter is orange only while the answer still has unused copies of it (e.g. answer PARTS, guess SPITS: only the last S is green, the first S is grey). Same code in all 15 `master*.js`
 - Game supports any word length (number of boxes taken from the word); narrow-phone CSS (≤440px: 40px boxes) so 7 letters (REGARDS) fit
 - Committed 2026-12-28 ("Wexford hunt: Arc Cinema, Robert Brennan Memorial and library rounds"): Arc Cinema, Robert Brennan Memorial and library rounds, front page, titles. Push from own terminal.
 
@@ -70,3 +71,14 @@ Limerick kept as a warm-up (same wording for all teams); team 3's old "last team
 - Pushing: this machine has no saved GitHub login, so `git push` must be run in an ordinary terminal (username + personal access token). `git config --global credential.helper store` would save it.
 - Local preview needs Jekyll (not installed): `sudo apt install ruby-full build-essential`, `gem install --user-install jekyll jekyll-feed minima webrick`, then `jekyll serve` → http://localhost:4000/wexford
 - Disk space was very low on 2026-11-15 (it filled up once during testing)
+
+## Clearing the game counters (site data)
+
+Each phone remembers which Buddhle game it's on, stored in the browser for nickpgill.github.io. After testing, clear it or that phone starts mid-list on the day. Clearing resets every round to game 1.
+
+- **iPhone (Safari):** Settings → Apps → Safari (older iOS: Settings → Safari) → Advanced → Website Data → search "nickpgill" → swipe left → Delete
+- **Android (Chrome):** open the hunt page → tap the icon left of the address (padlock/"tune") → Site settings → Delete data (or Clear & reset)
+- **Samsung Internet:** Settings → Sites and downloads → Manage website data → delete nickpgill.github.io
+- **Firefox:** Settings → Delete browsing data
+- **Easiest for testing:** use a private/incognito tab; closing all private tabs wipes it. But progress is lost if those tabs are closed mid-round.
+- **On the day:** if a team's game starts on the wrong word, clearing site data on that phone resets it to game 1 (any round in progress must be replayed).

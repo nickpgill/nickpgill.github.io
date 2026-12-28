@@ -100,21 +100,35 @@ function handleGuesses() {
 
     // Checking Word
     let successGuess = true;
+    const inputFields = [];
+    const guessLetters = [];
     for (let i = 1; i <= numberOfLetters; i++) {
         const inputField = document.querySelector(`#guess-${currentTry}-letter-${i}`);
-        const letter = inputField.value.toLowerCase();
-        const actualLetter = wordToGuess[i - 1];
+        inputFields.push(inputField);
+        guessLetters.push(inputField.value.toLowerCase());
+    }
 
-        if (letter === actualLetter) {
-            // Letter is correct and in its place
-            inputField.classList.add("yes-in-place");
-        } else if (wordToGuess.includes(letter)) {
-            // Letter is correct but not in its place
-            inputField.classList.add("not-in-place");
+    // Count the answer's letters that are not already matched in place
+    const unmatched = {};
+    for (let i = 0; i < numberOfLetters; i++) {
+        if (guessLetters[i] !== wordToGuess[i]) {
+            unmatched[wordToGuess[i]] = (unmatched[wordToGuess[i]] || 0) + 1;
+        }
+    }
+
+    for (let i = 0; i < numberOfLetters; i++) {
+        const letter = guessLetters[i];
+        if (letter === wordToGuess[i]) {
+            // Letter is correct and in its place (green first)
+            inputFields[i].classList.add("yes-in-place");
+        } else if (unmatched[letter] > 0) {
+            // Letter is in the word but not here, and the answer still has a copy left
+            inputFields[i].classList.add("not-in-place");
+            unmatched[letter]--;
             successGuess = false;
         } else {
-            // Letter is wrong
-            inputField.classList.add("no");
+            // Letter is wrong, or the answer has no more copies of it
+            inputFields[i].classList.add("no");
             successGuess = false;
         }
     }
